@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Age Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top left, #dff3ff, #f6ecff, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Glass Card */
+.container {
+    width: 420px;
+    padding: 28px 30px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: 0.4s;
+}
+
+.container:hover {
+    transform: translateY(-6px);
+}
+
+/* Header */
+h2 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    color: #2c2c54;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    margin-top: 12px;
+    display: block;
+}
+
+/* Inputs */
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    background: rgba(255,255,255,0.8);
+    transition: 0.25s;
+}
+
+input:hover, select:hover {
+    border-color: #8e44ad;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #5f27cd;
+    box-shadow: 0 0 0 2px rgba(95, 39, 205, 0.15);
+}
+
+/* Button */
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #5f27cd, #00b894);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(95, 39, 205, 0.4);
+}
+
+/* Result Box */
+.result {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f4f8ff, #fdf7ff);
+    border: 1px solid rgba(0,0,0,0.05);
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(8px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.highlight {
+    font-weight: 600;
+    color: #2d3436;
+}
+
+.stage {
+    font-weight: 600;
+    color: #d35400;
+}
+
+/* Small UI details */
+.row {
+    display: flex;
+    gap: 10px;
+}
+.row input {
+    flex: 1;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h2>🐶 Dog Age → Human Age Calculator</h2>
+
+    <div class="row">
+        <div>
+            <label>Years</label>
+            <input type="number" id="years" min="0" placeholder="2">
+        </div>
+        <div>
+            <label>Months</label>
+            <input type="number" id="months" min="0" max="11" placeholder="6">
+        </div>
+    </div>
+
+    <label>Breed Size</label>
+    <select id="size">
+        <option value="small">Small (Pug, Indie small)</option>
+        <option value="medium">Medium (Labrador, Beagle)</option>
+        <option value="large">Large (German Shepherd)</option>
+        <option value="giant">Giant (Great Dane)</option>
+    </select>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="resultBox"></div>
+</div>
+
+<script>
+function calculateAge() {
+    let years = parseFloat(document.getElementById("years").value) || 0;
+    let months = parseFloat(document.getElementById("months").value) || 0;
+    let size = document.getElementById("size").value;
+
+    let dogAge = years + months / 12;
+
+    if (dogAge <= 0) {
+        alert("Please enter a valid dog age.");
+        return;
+    }
+
+    let humanAge;
+
+    if (dogAge <= 1) {
+        humanAge = dogAge * 15;
+    } 
+    else if (dogAge <= 2) {
+        humanAge = 15 + (dogAge - 1) * 9;
+    } 
+    else {
+        let factor;
+        switch(size) {
+            case "small": factor = 4; break;
+            case "medium": factor = 5; break;
+            case "large": factor = 6; break;
+            case "giant": factor = 7; break;
+        }
+        humanAge = 24 + (dogAge - 2) * factor;
+    }
+
+    humanAge = Math.round(humanAge);
+
+    let stage;
+    if (dogAge < 1) stage = "Puppy 🐾";
+    else if (dogAge < 7) stage = "Adult 💪";
+    else stage = "Senior 👴";
+
+    let advice = "";
+    if (dogAge < 1) {
+        advice = "Vaccination, deworming, high-protein diet, and socialization are essential.";
+    } 
+    else if (dogAge < 7) {
+        advice = "Maintain balanced diet, exercise, and annual health checkups.";
+    } 
+    else {
+        advice = "Provide senior care: joint support, dental checks, and regular vet visits.";
+    }
+
+    let resultBox = document.getElementById("resultBox");
+    resultBox.style.display = "block";
+    resultBox.innerHTML = `
+        <div>🐕 Dog Age: <span class="highlight">${dogAge.toFixed(2)} years</span></div>
+        <div>👤 Human Age Equivalent: <span class="highlight">${humanAge} years</span></div>
+        <div>📊 Life Stage: <span class="stage">${stage}</span></div>
+        <div>💡 Health Advice: ${advice}</div>
+    `;
+}
+</script>
+</body>
+</html>
